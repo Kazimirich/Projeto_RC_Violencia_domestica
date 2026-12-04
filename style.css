@@ -1,0 +1,405 @@
+:root {
+    --azul: #1A446B;
+    --azul-escuro: #12324f;
+    --fundo: #C6F1F0;
+    --cartao: #EAFAFA;
+    --destaque: #d4f1f0;
+    --vermelho: #b3261e;
+
+    --bs-body-font-family: "Playfair Display", Georgia, serif;
+    --bs-body-color: #111;
+    --bs-link-color: var(--azul);
+    --bs-link-color-rgb: 26, 68, 107;
+    --bs-link-hover-color: var(--azul-escuro);
+    --bs-link-hover-color-rgb: 18, 50, 79;
+}
+
+body {
+    background-color: var(--fundo);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-top: 104px;
+}
+main {
+    flex: 1;
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+#header {
+    background-color: var(--azul);
+    margin: 8px;
+    padding: 6px 12px;
+    border-radius: 32px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+.navbar-brand {
+    padding: 0;
+    margin-right: 0;
+}
+.img-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--fundo);
+}
+.navbar-nav .nav-item {
+    border-radius: 16px;
+}
+.navbar-nav .nav-link {
+    color: var(--fundo);
+    padding: 6px 12px;
+    border-radius: 16px;
+    transition: background-color 0.3s, color 0.3s;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus-visible {
+    background-color: var(--fundo);
+    color: var(--azul);
+}
+
+.navbar-nav .nav-link.active {
+    background-color: var(--cartao);
+    color: var(--azul);
+    font-weight: 700;
+}
+
+.btn-menu {
+    color: var(--fundo);
+    border: 1px solid var(--fundo);
+    border-radius: 12px;
+    padding: 6px 8px;
+    line-height: 1;
+    background: transparent;
+}
+.btn-menu:focus {
+    box-shadow: 0 0 0 3px rgba(198, 241, 240, 0.5);
+}
+
+.btn-saida {
+    background-color: var(--vermelho);
+    color: #fff;
+    border: 1px solid var(--vermelho);
+    border-radius: 999px;
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    padding: 6px 14px;
+}
+.btn-saida:hover,
+.btn-saida:focus {
+    background-color: #fff;
+    color: var(--vermelho);
+    border-color: #fff;
+}
+
+#menu {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(320px, 85vw);
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 20px;
+    border: none;
+    border-radius: 24px 0 0 24px;
+    background-color: var(--azul);
+    color: var(--fundo);
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.3);
+}
+#menu:popover-open {
+    display: flex;
+    flex-direction: column;
+    animation: abrir-menu 0.3s ease-out;
+}
+#menu::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+@keyframes abrir-menu {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+.menu-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(198, 241, 240, 0.3);
+}
+#menu .navbar-nav {
+    gap: 6px;
+    font-size: 1.15rem;
+}
+#menu .nav-link {
+    padding: 10px 14px;
+}
+
+@media (min-width: 1200px) {
+    #menu {
+        display: flex;
+        position: static;
+        flex-grow: 1;
+        justify-content: center;
+        width: auto;
+        height: auto;
+        padding: 0;
+        background-color: transparent;
+        box-shadow: none;
+        overflow: visible;
+    }
+    #menu::backdrop {
+        display: none;
+    }
+    #menu .navbar-nav {
+        gap: 4px;
+        font-size: 1rem;
+    }
+    #menu .nav-link {
+        padding: 6px 14px;
+    }
+}
+
+.cartao {
+    background-color: var(--cartao);
+    border-radius: 32px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.6), 0 12px 32px rgba(26, 68, 107, 0.08);
+    padding: 48px 40px;
+    margin-top: 32px;
+    margin-bottom: 48px;
+}
+
+.title {
+    font-size: clamp(2.6rem, 9vw, 7rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--azul);
+}
+.title-m {
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 600;
+    color: var(--azul);
+    margin-bottom: 16px;
+}
+.title-s {
+    font-size: clamp(1.35rem, 3.5vw, 1.9rem);
+    font-weight: 500;
+    color: var(--azul);
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+.font-main {
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    line-height: 1.6;
+}
+.lista {
+    padding-left: 1.4rem;
+}
+.lista li {
+    margin-bottom: 16px;
+}
+.lista li::marker {
+    color: var(--azul);
+}
+figure figcaption {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #444;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.img-sombra {
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.img-inicio {
+    width: 760px;
+}
+.img-violencia {
+    width: 380px;
+}
+.img-tipos {
+    width: 480px;
+    max-height: 640px;
+    object-fit: contain;
+}
+.img-sinais {
+    width: 300px;
+}
+.img-consequencias {
+    width: 520px;
+    background-color: #fff;
+    padding: 12px;
+}
+
+.accordion {
+    --bs-accordion-bg: var(--cartao);
+    --bs-accordion-border-color: rgba(26, 68, 107, 0.25);
+    --bs-accordion-border-radius: 16px;
+    --bs-accordion-inner-border-radius: 15px;
+    --bs-accordion-btn-color: #111;
+    --bs-accordion-active-color: var(--azul);
+    --bs-accordion-active-bg: var(--destaque);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 3px rgba(26, 68, 107, 0.3);
+}
+.accordion-item {
+    overflow: hidden;
+}
+.accordion-button {
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+}
+.accordion-button::-webkit-details-marker {
+    display: none;
+}
+
+details:not([open]) > .accordion-button {
+    color: var(--bs-accordion-btn-color);
+    background-color: var(--bs-accordion-btn-bg);
+    box-shadow: none;
+}
+details:not([open]) > .accordion-button::after {
+    background-image: var(--bs-accordion-btn-icon);
+    transform: none;
+}
+.accordion-body {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    line-height: 1.6;
+}
+
+.accordion .accordion .accordion-button {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+}
+
+.theme-primary {
+    background-color: var(--azul);
+    color: var(--cartao);
+    border: 1px solid var(--azul);
+    border-radius: 999px;
+    font-weight: 500;
+    padding: 8px 22px;
+    transition: 0.3s;
+}
+.theme-primary:hover,
+.theme-primary:focus {
+    background-color: var(--cartao);
+    color: var(--azul);
+    border-color: var(--azul);
+}
+
+.card-tema {
+    background-color: #fff;
+    border: 1px solid rgba(26, 68, 107, 0.15);
+    border-radius: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-tema:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(26, 68, 107, 0.15);
+}
+.card-tema .card-title {
+    color: var(--azul);
+    font-weight: 700;
+}
+.numero {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 800;
+    color: var(--azul);
+    line-height: 1.1;
+}
+.card-emergencia {
+    border: 2px solid var(--vermelho);
+}
+.card-emergencia .numero {
+    color: var(--vermelho);
+}
+
+.icone-card {
+    display: inline-block;
+    font-size: 2rem;
+    color: var(--azul);
+    margin-bottom: 8px;
+}
+
+.aviso {
+    --bs-alert-bg: #fff;
+    --bs-alert-border-color: rgba(179, 38, 30, 0.25);
+    --bs-alert-color: #111;
+    border-left: 6px solid var(--vermelho);
+    border-radius: 16px;
+    padding: 16px 20px;
+}
+
+.recursos {
+    --bs-list-group-bg: #fff;
+    --bs-list-group-border-color: rgba(26, 68, 107, 0.15);
+    --bs-list-group-border-radius: 16px;
+    --bs-list-group-action-hover-bg: var(--destaque);
+    --bs-list-group-action-hover-color: var(--azul);
+    --bs-list-group-action-color: #111;
+}
+.recursos .list-group-item {
+    padding: 14px 18px;
+    font-size: 1.05rem;
+}
+.recursos .bi {
+    color: var(--azul);
+    margin-right: 6px;
+}
+
+.rodape {
+    background-color: var(--azul);
+    color: var(--fundo);
+    margin: 0 8px 8px;
+    border-radius: 32px;
+    padding: 28px 16px;
+    font-size: 0.95rem;
+}
+.rodape a {
+    color: #fff;
+}
+.rodape strong {
+    color: #fff;
+}
+
+@media (max-width: 991.98px) {
+    body {
+        padding-top: 88px;
+    }
+    .img-logo {
+        width: 52px;
+        height: 52px;
+    }
+    .cartao {
+        padding: 32px 20px;
+        margin-top: 16px;
+        border-radius: 24px;
+    }
+    .rodape {
+        border-radius: 24px;
+    }
+
+    .accordion-body:has(> .accordion) {
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .cartao {
+        margin-inline: 8px;
+        width: auto;
+        padding: 28px 16px;
+    }
+    .btn-saida {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+}
